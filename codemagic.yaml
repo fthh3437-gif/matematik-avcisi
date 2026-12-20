@@ -10,9 +10,11 @@ workflows:
       flutter: stable
       xcode: latest
       cocoapods: default
-      ios_signing:
-        distribution_type: app_store
-        bundle_identifier: com.fkt.matematikavcisi
+      groups:
+        # İçinde CERTIFICATE_PRIVATE_KEY değişkeni olan grup
+        - ios_signing
+      vars:
+        BUNDLE_ID: com.fkt.matematikavcisi
     triggering:
       events:
         - push
@@ -21,6 +23,14 @@ workflows:
     scripts:
       - name: Flutter paketleri
         script: flutter pub get
+      - name: Sertifika ve profili otomatik al / oluştur
+        script: |
+          keychain initialize
+          app-store-connect fetch-signing-files "$BUNDLE_ID" \
+            --type IOS_APP_STORE \
+            --certificate-key=@env:CERTIFICATE_PRIVATE_KEY \
+            --create
+          keychain add-certificates
       - name: iOS imzalama profillerini uygula
         script: xcode-project use-profiles
       - name: IPA oluştur
