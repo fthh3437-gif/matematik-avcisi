@@ -1,0 +1,33 @@
+name: matematikavcisi
+description: "Hızlı Matematik Avcısı — meteorları matematikle vur!"
+publish_to: 'none'
+version: 1.0.5+6
+
+environment:
+  sdk: '>=3.4.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  webview_flutter: ^4.10.0
+  webview_flutter_android: any
+  share_plus: ^10.1.4
+  path_provider: ^2.1.4
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_launcher_icons: ^0.14.1
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/game/
+
+flutter_launcher_icons:
+  android: true
+  ios: true
+  remove_alpha_ios: true
+  image_path: "assets/icon/icon.png"
+  adaptive_icon_background: "#0A0E26"
+  adaptive_icon_foreground: "assets/icon/icon_fg.png"

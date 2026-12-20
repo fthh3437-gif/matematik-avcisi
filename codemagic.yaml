@@ -1,0 +1,38 @@
+workflows:
+  ios-release:
+    name: iOS - App Store Connect
+    max_build_duration: 60
+    instance_type: mac_mini_m2
+    integrations:
+      # Codemagic > Teams > Integrations > App Store Connect'te verdiğin API key adı
+      app_store_connect: CodemagicASC
+    environment:
+      flutter: stable
+      xcode: latest
+      cocoapods: default
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: com.fkt.matematikavcisi
+    triggering:
+      events:
+        - push
+      branch_patterns:
+        - pattern: main
+    scripts:
+      - name: Flutter paketleri
+        script: flutter pub get
+      - name: iOS imzalama profillerini uygula
+        script: xcode-project use-profiles
+      - name: IPA oluştur
+        script: |
+          # Her build'de numara otomatik artar (App Store aynı numarayı iki kez kabul etmez)
+          flutter build ipa --release \
+            --build-number=$((BUILD_NUMBER + 6)) \
+            --export-options-plist=/Users/builder/export_options.plist
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: true
