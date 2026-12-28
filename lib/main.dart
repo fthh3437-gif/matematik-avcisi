@@ -8,6 +8,8 @@ import 'package:share_plus/share_plus.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 import 'package:webview_flutter_android/webview_flutter_android.dart';
 
+import 'native_services.dart';
+
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
   SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
@@ -45,6 +47,7 @@ class GamePage extends StatefulWidget {
 class _GamePageState extends State<GamePage> with WidgetsBindingObserver {
   static const _bg = Color(0xFF060813);
   late final WebViewController _web;
+  late final _services = NativeServices(_send);
   bool _loaded = false;
 
   @override
@@ -71,6 +74,7 @@ class _GamePageState extends State<GamePage> with WidgetsBindingObserver {
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
+    _services.dispose();
     super.dispose();
   }
 
@@ -100,7 +104,16 @@ class _GamePageState extends State<GamePage> with WidgetsBindingObserver {
       case 'exit':
         await SystemNavigator.pop();
         break;
+      default:
+        await _services.handle(data);
     }
+  }
+
+  // Flutter'dan oyuna mesaj.
+  void _send(Map<String, dynamic> message) {
+    if (!mounted) return;
+    _web.runJavaScript(
+        'window.hmaNative && window.hmaNative(${jsonEncode(message)})');
   }
 
   Future<void> _haptic(String kind) async {

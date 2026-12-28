@@ -1,7 +1,7 @@
 name: matematikavcisi
 description: "Hızlı Matematik Avcısı — meteorları matematikle vur!"
 publish_to: 'none'
-version: 1.0.5+6
+version: 1.1.0+8
 
 environment:
   sdk: '>=3.4.0 <4.0.0'
@@ -13,6 +13,11 @@ dependencies:
   webview_flutter_android: any
   share_plus: ^10.1.4
   path_provider: ^2.1.4
+  in_app_update: ^4.2.5
+  package_info_plus: ^9.0.1
+  url_launcher: ^6.3.3
+  in_app_review: ^2.0.12
+  in_app_purchase: ^3.3.1
 
 dev_dependencies:
   flutter_test:

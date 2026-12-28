@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Play Console > Play Oyun Hizmetleri > Yapılandırma sayfasındaki proje kimliği (sadece rakam).
+         Boşken Play Games hiç başlatılmaz ve dünya sıralaması oyunda gizlenir. -->
+    <string name="game_services_project_id" translatable="false">816189672397</string>
+</resources>

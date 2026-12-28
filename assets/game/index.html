@@ -78,6 +78,51 @@
   .compact .stats{padding:10px 14px;gap:4px 18px;font-size:14px}
   .compact .stars{font-size:26px}
   body.ui #pad{visibility:hidden}
+  body.ui #stage{box-shadow:none}
+  button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2px}
+  #menu,#records,#support,#tut{background-color:#060813;background-size:cover;background-position:center}
+  #menu{gap:14px} #menu .icons{margin-bottom:auto}
+  .allfirst .no{color:var(--gold)!important}
+  #menu .logo{margin-top:-4px}
+  .rocks{display:grid;grid-template-columns:repeat(12,1fr);width:min(400px,100%);row-gap:6px}
+  .rock{grid-column:span 3;background:none;padding:0;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:12.5px;font-weight:700;color:#c6ccee;line-height:1.1}
+  .rock:nth-child(n+5){grid-column:span 4}
+  .rock .r{position:relative;width:var(--rk,80px);height:var(--rk,80px);display:grid;place-items:center;transition:transform .18s cubic-bezier(.3,1.6,.5,1)}
+  .rock .r img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:brightness(.62) saturate(.8)}
+  .rock .r b{position:relative;font-family:"Baloo 2",Inter,sans-serif;font-weight:800;font-size:19px;color:#fff;text-shadow:0 0 5px #000,0 0 5px #000,0 1px 3px #000;white-space:nowrap}
+  .rock .r svg{position:absolute;inset:-3px;width:calc(100% + 6px);height:calc(100% + 6px);fill:none;stroke:var(--acc);stroke-width:2.6;stroke-linecap:round;opacity:0;transform:scale(1.35) rotate(-30deg);transition:transform .25s ease-out,opacity .2s}
+  .rock.sel{color:#fff} .rock.sel .r{transform:scale(1.08)} .rock.sel .r img{filter:none}
+  .rock.sel .r svg{opacity:1;transform:none}
+  .seg{display:flex;background:rgba(10,14,34,.82);border-radius:14px;padding:4px;box-shadow:inset 0 0 0 1px var(--line)}
+  .seg .opt{background:none;box-shadow:none;padding:9px 20px;border-radius:10px;color:#aab1da}
+  .seg .opt.sel{background:#223064;box-shadow:none;color:#fff}
+  #startBtn{width:min(300px,86%);font-family:"Baloo 2",Inter,sans-serif;font-size:24px;padding:11px 20px;border-radius:18px}
+  .icons{gap:2px!important}
+  .ic{background:none!important;box-shadow:none!important;min-width:62px!important;color:#dfe4ff}
+  .ic svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+  .ic small{font-size:11.5px;color:#aab1da}
+  .ic .x,.ic.off .w{display:none} .ic.off .x{display:block} .ic.off{opacity:.6}
+  #supBtn svg{color:#ff7d97}
+  #updBar{display:flex;align-items:center;gap:10px;width:min(380px,100%);background:#13294a;border-radius:14px;padding:9px 9px 9px 14px;text-align:left;font-size:13.5px;font-weight:700;line-height:1.25}
+  #updBar span{flex:1} #updBar button{padding:9px 12px;font-size:13px;font-weight:800}
+  #updGo{background:var(--acc);color:#03121b} #updNo{background:none;color:#b9c6e8}
+  #worldNote{font-size:13px;color:#b4bbe2}
+  .rec .cat{font-size:11.5px;color:var(--acc);font-weight:700;margin-bottom:1px}
+  .supcard{width:min(370px,100%);background:rgba(16,20,42,.86);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:10px;text-align:left}
+  .supcard h3{margin:0;font-size:17px;font-family:"Baloo 2",Inter,sans-serif;line-height:1.1}
+  .supcard p{max-width:none;color:#b4bbe2}
+  .supcard .ghost{padding:11px 12px;flex:1}
+  .supcard .row{flex-wrap:nowrap}
+  #tips{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  #tips button{background:linear-gradient(180deg,#ffe08a,#ffaa3b);color:#2a1500;font-weight:800;padding:10px 4px;font-size:15px;line-height:1.2}
+  #tips small{display:block;font-size:11.5px;font-weight:700}
+  #supMsg{min-height:18px;font-size:13.5px;color:#cfd6ff}
+  @keyframes fall{from{transform:translateY(-70px) rotate(-25deg);opacity:0}}
+  .intro .rock .r{animation:fall .5s cubic-bezier(.2,.9,.4,1.15) backwards}
+  @media (prefers-reduced-motion:reduce){.intro .rock .r{animation:none}.rock .r,.rock .r svg{transition:none}}
+  .compact{--rk:76px}
+  @media (min-width:700px){#stage{--rk:140px} .rocks{width:680px;row-gap:14px} .rock{font-size:18px} .rock .r b{font-size:32px} #menu{gap:26px} #menu .logo{font-size:64px} #logoImg{width:150px!important;height:150px!important} .seg .opt{font-size:18px;padding:13px 30px} #startBtn{width:420px;font-size:32px} .ic{min-width:92px!important} .ic svg{width:34px;height:34px} .ic small{font-size:15px}}
+  .tiny{--rk:56px} .tiny #logoImg{display:none!important} .tiny #menu .logo{margin-top:auto} .tiny #menu{gap:8px;padding-top:10px;padding-bottom:10px} .tiny .rock .r b{font-size:16px}
   #pad{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;width:min(480px,96vw)}
   @media (min-aspect-ratio:1/1){#pad{width:224px}}
   #pad button{background:linear-gradient(180deg,var(--panel2),var(--panel));font-size:22px;font-weight:800;height:clamp(38px,5.4vh,54px);box-shadow:inset 0 0 0 1px var(--line),0 3px 0 #090b1a}
@@ -95,31 +140,21 @@
 
     <div id="menu" class="overlay">
       <img id="logoImg" alt="" style="width:92px;height:92px;object-fit:contain;display:none;filter:drop-shadow(0 6px 20px rgba(56,225,255,.35))">
-      <div class="tag">Matematik Arcade</div>
       <h1 class="logo">Hızlı Matematik<br>Avcısı</h1>
-      <p>Meteorların üstündeki işlemi çöz, cevabı yaz — lazer kendiliğinden ateşlenir. Yere düşen meteor bir can götürür.</p>
-      <div class="label">Konu</div>
-      <div class="grid2" id="topics">
-        <button class="opt sel" data-t="dort">Dört İşlem<small>toplama → bölme</small></button>
-        <button class="opt" data-t="tam">Tam Sayılar<small>negatif sayılar</small></button>
-        <button class="opt" data-t="kesir">Kesirler<small>denk kesir, kesirle işlem</small></button>
-        <button class="opt" data-t="ondalik">Ondalık Sayılar<small>virgüllü sayılar</small></button>
-        <button class="opt" data-t="us">Üslü Sayılar<small>kare, küp, üs kuralları</small></button>
-        <button class="opt" data-t="kok">Köklü Sayılar<small>karekök, küpkök</small></button>
-        <button class="opt wide" data-t="mix">Karışık<small>hepsi bir arada</small></button>
-      </div>
-      <div class="label">Hız</div>
-      <div class="row speed" id="speeds">
+      <div id="updBar" class="hidden"><span>Yeni sürüm hazır</span><button id="updNo">Sonra</button><button id="updGo">Güncelle</button></div>
+      <div class="rocks intro" id="topics" role="group" aria-label="Konu"></div>
+      <div class="seg speed" id="speeds" role="group" aria-label="Hız">
         <button class="opt" data-s="0.8">Rahat</button>
         <button class="opt sel" data-s="1">Normal</button>
         <button class="opt" data-s="1.3">Hızlı</button>
       </div>
-      <button class="big" id="startBtn">BAŞLA</button>
+      <button class="big" id="startBtn">Başla</button>
       <div class="row icons">
-        <button class="ghost ic" id="recBtn">🏆<small>Rekorlar</small></button>
-        <button class="ghost ic" id="tutBtn">❓<small>Nasıl?</small></button>
-        <button class="ghost ic" id="sndBtn">🔊<small>Ses</small></button>
-        <button class="ghost ic" id="vibBtn">📳<small>Titreşim</small></button>
+        <button class="ghost ic" id="recBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H4c0 3 1 5 3.5 5M17 6h3c0 3-1 5-3.5 5M12 14v4M8 20h8"/></svg><small>Sıralama</small></button>
+        <button class="ghost ic" id="tutBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.6 2.2c-.8.4-1.1.9-1.1 1.8M12 16.8v.2"/></svg><small>Nasıl?</small></button>
+        <button class="ghost ic" id="supBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20C5 15 3 12 3 8.8A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 9 1.8C21 12 19 15 12 20z"/></svg><small>Destek</small></button>
+        <button class="ghost ic" id="sndBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18V6L7.500 9.500z"/><path class="w" d="M15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/><path class="x" d="M16 9.500l5 5M21 9.500l-5 5"/></svg><small>Ses</small></button>
+        <button class="ghost ic" id="vibBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="4" width="8" height="16" rx="2"/><path class="w" d="M4.500 9v6M19.500 9v6"/><path class="x" d="M4 4l16 16"/></svg><small>Titreşim</small></button>
       </div>
       <div class="hint" id="kbHint">Klavye: rakamlar · <b>−</b> eksi · ⌫ sil · P duraklat</div>
     </div>
@@ -134,10 +169,25 @@
     </div>
 
     <div id="records" class="overlay hidden">
-      <h2>🏆 Rekorlar</h2>
+      <h2>Sıralama</h2>
+      <div class="seg hidden" id="recScope"><button class="opt sel" data-w="0">Bu telefon</button><button class="opt" data-w="1">Dünya</button></div>
       <div class="tabs" id="recTabs"></div>
       <div class="reclist" id="recList"></div>
+      <div id="worldNote" class="hidden"></div>
+      <button class="big hidden" id="worldSign" style="font-size:16px;padding:12px 26px">Giriş yap</button>
       <button class="ghost" id="recBack">← Geri</button>
+    </div>
+
+    <div id="support" class="overlay hidden">
+      <h2>Destek ol</h2>
+      <p>Bu oyun reklamsız ve ücretsiz. Fikrin ve yorumun gelişmesine yardım eder.</p>
+      <div class="supcard"><h3>Fikrini yaz</h3><p>Eksik bir konu, bir hata ya da güzel bir fikir: hepsini okuyoruz.</p>
+        <div class="row"><button class="ghost" id="fbBtn">Öneri gönder</button><button class="ghost" id="rateBtn">Oyunu puanla</button></div></div>
+      <div class="supcard hidden" id="tipCard"><h3>Maddi destek</h3><p>Tamamen isteğe bağlı. Oyunda hiçbir şeyi açmaz ya da kapatmaz, yeni bölümler yapmamıza yardım eder.</p><div id="tips"></div>
+        <div id="gate" class="hidden"><p style="margin-bottom:8px">Bu bölüm yetişkinler için. Devam etmek için doğum yılını yaz.</p>
+          <div class="row"><input id="gateIn" class="txtin" inputmode="numeric" maxlength="4" placeholder="Doğum yılı" autocomplete="off" style="flex:1;min-width:0"><button class="ghost" id="gateOk" style="flex:none">Devam</button></div></div></div>
+      <div id="supMsg" role="status"></div>
+      <button class="ghost" id="supBack">← Geri</button>
     </div>
 
     <div id="pause" class="overlay hidden" style="background:#05070f">
@@ -212,7 +262,7 @@ function resize(){
   const s = Math.max(0.3, Math.min(availW / W, availH / H));
   const d = Math.min(window.devicePixelRatio || 1, QUALITY[qIdx]);
   cv.style.width = (W*s)+'px'; cv.style.height = (H*s)+'px';
-  document.getElementById('stage').classList.toggle('compact', innerHeight < 820);
+  document.getElementById('stage').classList.toggle('compact', innerHeight < 820); document.getElementById('stage').classList.toggle('tiny', innerHeight < 640);
   cv.width = Math.round(W*s*d); cv.height = Math.round(H*s*d);
   ctx.setTransform(cv.width/W, 0, 0, cv.height/H, 0, 0);
   bgCache.key = '';
@@ -628,15 +678,26 @@ function selGroup(id, attr, cb){
     document.querySelectorAll(`#${id} .opt`).forEach(x => x.classList.remove('sel')); b.classList.add('sel'); cb(b.dataset[attr]);
   });
 }
-selGroup('topics', 't', v => { topic = v; setBg(bgForLevel(1)); });
+const ROCKS = [['dort','7×8','Dört İşlem','lava'],['tam','−5+3','Tam Sayılar','ice'],['kesir','½+¼','Kesirler','crystal'],['ondalik','0,5×4','Ondalık','lava'],['us','3²','Üslü Sayılar','ice'],['kok','√49','Köklü Sayılar','crystal'],['mix','?','Karışık','gold']];
+const AIM = '<svg viewBox="0 0 100 100"><path d="M20 6H6V20M80 6H94V20M20 94H6V80M80 94H94V80"/></svg>';
+$('topics').innerHTML = ROCKS.map(([t,ex,n],i) => `<button class="opt0 rock ${t === topic ? 'sel' : ''}" data-t="${t}" aria-pressed="${t === topic}"><span class="r" style="animation-delay:${i*45}ms"><img alt="">${AIM}<b>${ex}</b></span>${n}</button>`).join('');
+function menuBg(){ const k = { dort:'bg.jpg', tam:'bg_tam.jpg', us:'bg_us.jpg' }[bgForLevel(1)], u = (window.HMA_ASSETS && window.HMA_ASSETS[k]) || 'assets/' + k; ['menu','records','support','tut'].forEach(id => $(id).style.backgroundImage = `linear-gradient(180deg,rgba(6,8,19,.35),rgba(6,8,19,.72)),url("${u}")`); }
+function rockArt(){
+  $('topics').querySelectorAll('.rock').forEach((b,i) => { const src = (ART.met && ART.met[ROCKS[i][3]]) || ART.meteor; if(!src) return;
+    try { const c = document.createElement('canvas'), k = 220 / Math.max(src.width, src.height); c.width = src.width*k; c.height = src.height*k; c.getContext('2d').drawImage(src, 0, 0, c.width, c.height); b.querySelector('img').src = c.toDataURL(); } catch(e){} });
+}
+$('topics').addEventListener('click', e => { const b = e.target.closest('.rock'); if(!b) return;
+  $('topics').querySelectorAll('.rock').forEach(x => { x.classList.toggle('sel', x === b); x.setAttribute('aria-pressed', x === b); });
+  topic = b.dataset.t; setBg(bgForLevel(1)); menuBg(); audio(); SFX.key(3); haptic('light'); });
+menuBg();
 selGroup('speeds', 's', v => speedMul = Number(v));
-function show(id){ ['menu','pause','over','shareBox','tut','records'].forEach(x => $(x).classList.toggle('hidden', x !== id)); document.body.classList.toggle('ui', !!id); }
+function show(id){ ['menu','pause','over','shareBox','tut','records','support'].forEach(x => $(x).classList.toggle('hidden', x !== id)); document.body.classList.toggle('ui', !!id); }
 function start(){ audio(); newGame(); state = 'play'; show(null); }
 function pause(){ if(state !== 'play') return; state = 'pause'; show('pause'); }
 function resume(){ state = 'play'; show(null); last = performance.now(); if(G && G.meteors) G.resumeT = 1.5; }
 function updMute(){
   $('muteBtn').textContent = 'Ses: ' + (muted ? 'Kapalı' : 'Açık'); $('vibPause').textContent = 'Titreşim: ' + (vibOn ? 'Açık' : 'Kapalı');
-  $('sndBtn').classList.toggle('off', muted); $('sndBtn').firstChild.textContent = muted ? '🔇' : '🔊';
+  $('sndBtn').classList.toggle('off', muted);
   $('vibBtn').classList.toggle('off', !vibOn);
 }
 function toggleMute(){ muted = !muted; try{ localStorage.setItem('hma_mute', muted ? '1':'0'); }catch(e){} updMute(); if(!muted){ audio(); SFX.key(5); } }
@@ -665,13 +726,64 @@ let recTopic = 'dort', lastEntry = null;
 function esc(v){ return String(v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 function renderRecords(){
   $('recTabs').innerHTML = TOPIC_ORDER.map(t => `<button class="tab ${t === recTopic ? 'sel' : ''}" data-t="${t}">${TOPIC_SHORT[t]}</button>`).join('');
-  const arr = loadScores()[recTopic] || [];
+  const arr = loadScores()[recTopic] || []; $('recList').classList.remove('allfirst');
   $('recList').innerHTML = arr.length ? arr.map((e,i) => `<div class="rec ${lastEntry && lastEntry.id === e.id ? 'me' : ''}"><div class="no">${i+1}</div>
       <div><div class="nm">${esc(e.n)}</div><div class="meta">Seviye ${e.lv} · ${esc(e.sp)} · ${esc(e.d)}</div></div><div class="sc">${Number(e.s).toLocaleString('tr-TR')}</div></div>`).join('')
     : '<div class="empty">Henüz rekor yok — ilk sen ol! 🚀</div>';
 }
-$('recTabs').addEventListener('click', e => { const b = e.target.closest('.tab'); if(!b) return; recTopic = b.dataset.t; renderRecords(); });
-$('recBtn').onclick = () => { recTopic = topic; renderRecords(); state = 'records'; show('records'); };
+$('recTabs').addEventListener('click', e => { const b = e.target.closest('.tab'); if(!b) return; recTopic = b.dataset.t; world ? askWorld() : renderRecords(); });
+
+/* ---------- dünya sıralaması, destek, güncelleme (Flutter tarafı: lib/native_services.dart) ---------- */
+let world = false, NAT = { lb:false, tips:[], svc:'' }, WD = { rows:{}, status:'', me:null };
+function setScope(w){ world = w; $('recScope').querySelectorAll('.opt').forEach(b => b.classList.toggle('sel', (b.dataset.w === '1') === w));
+  if(w){ recTopic = 'zirve'; askWorld(); } else { if(recTopic === 'zirve') recTopic = topic; $('worldNote').classList.add('hidden'); $('worldSign').classList.add('hidden'); renderRecords(); } }
+$('recScope').addEventListener('click', e => { const b = e.target.closest('.opt'); if(b) setScope(b.dataset.w === '1'); });
+function askWorld(){ WD = { rows:{}, status:'load', me:null }; renderWorld(); native({ t:'lb', topic:recTopic, best:bestScores() }); }
+function renderWorld(){
+  $('recTabs').innerHTML = ['zirve'].concat(TOPIC_ORDER).map(t => `<button class="tab ${t === recTopic ? 'sel' : ''}" data-t="${t}">${t === 'zirve' ? 'Birinciler' : TOPIC_SHORT[t]}</button>`).join('');
+  const row = (no, r, cat) => `<div class="rec ${r && r.me ? 'me' : ''}"><div class="no">${no}</div><div>${cat ? `<div class="cat">${cat}</div>` : ''}<div class="nm">${r ? esc(r.n) : 'Henüz kimse yok'}</div></div><div class="sc">${r ? Number(r.s).toLocaleString('tr-TR') : ''}</div></div>`;
+  const st = WD.status; let h = '', note = '';
+  if(st === 'load') h = '<div class="empty">Sıralama yükleniyor…</div>';
+  else if(st === 'signin') h = `<div class="empty">Dünya sıralamasını görmek için ${esc(NAT.svc)} hesabınla giriş yap. Listede oyun hesabındaki takma adın görünür.</div>`;
+  else if(st === 'error') h = '<div class="empty">Sıralama alınamadı. İnternet bağlantını kontrol edip konuya tekrar dokun.' + (WD.code ? ` (Kod: ${esc(WD.code)})` : '') + '</div>';
+  else if(recTopic === 'zirve') h = TOPIC_ORDER.map(t => row((WD.rows[t] || [])[0] ? 1 : '–', (WD.rows[t] || [])[0], TOPIC_SHORT[t])).join('');
+  else { const a = WD.rows[recTopic] || []; h = a.length ? a.map(r => row(r.r, r)).join('') : '<div class="empty">Bu konuda henüz skor yok. İlk sen ol!</div>';
+    if(WD.me && !a.some(r => r.me)){ const p = Number(WD.me.s).toLocaleString('tr-TR');
+      note = WD.me.r > 0 ? `Senin sıran: ${WD.me.r}. (${p} puan)` : `${p} puanın kaydedildi ama listede görünmüyor. ${NAT.svc} profilin gizli olabilir.`; } }
+  if(st === 'ok' && WD.sendError) note = `Puanın gönderilemedi, sonra yeniden denenecek. (Kod: ${WD.sendError})`;
+  $('recList').innerHTML = h; $('recList').classList.toggle('allfirst', recTopic === 'zirve'); $('worldNote').textContent = note; $('worldNote').classList.toggle('hidden', !note); $('worldSign').classList.toggle('hidden', st !== 'signin');
+}
+$('worldSign').onclick = () => { WD.status = 'load'; renderWorld(); native({ t:'signin', topic:recTopic }); };
+function bestScores(){ const all = loadScores(), o = {}; TOPIC_ORDER.forEach(t => { const a = all[t]; if(a && a[0] && a[0].s > 0) o[t] = a[0].s; }); return o; }
+
+let wantTip = null, gateOk = false;
+function supMsg(t){ $('supMsg').textContent = t || ''; }
+function renderTips(){
+  $('tipCard').classList.toggle('hidden', !NAT.tips.length);
+  $('tips').innerHTML = NAT.tips.map(p => `<button data-id="${esc(p.id)}">${esc(p.price)}<small>${esc(p.name)}</small></button>`).join('');
+}
+$('tips').addEventListener('click', e => { const b = e.target.closest('button'); if(!b) return; wantTip = b.dataset.id; supMsg('');
+  if(gateOk) native({ t:'tip', id:wantTip }); else { $('gate').classList.remove('hidden'); $('gateIn').value = ''; $('gateIn').focus(); } });
+$('gateOk').onclick = () => { const y = Number($('gateIn').value), age = new Date().getFullYear() - y; $('gate').classList.add('hidden'); $('gateIn').blur();
+  if(y > 1900 && age > 18){ gateOk = true; native({ t:'tip', id:wantTip }); } else supMsg('Bu bölüm için bir büyüğünden yardım iste.'); };
+$('supBtn').onclick = () => { gateOk = false; $('gate').classList.add('hidden'); supMsg(''); renderTips(); state = 'support'; show('support'); };
+$('supBack').onclick = () => { state = 'menu'; show('menu'); };
+$('fbBtn').onclick = () => { if(!native({ t:'feedback' })) location.href = 'mailto:fktdev@gmail.com'; };
+$('rateBtn').onclick = () => { if(!native({ t:'rate' })) supMsg('Puanlama uygulamanın içinden yapılır.'); };
+$('updGo').onclick = () => native({ t:'update' });
+$('updNo').onclick = () => $('updBar').classList.add('hidden');
+
+window.hmaNative = function(m){
+  if(m.t === 'init'){ Object.assign(NAT, m); $('recScope').classList.toggle('hidden', !NAT.lb); renderTips(); }
+  else if(m.t === 'update') $('updBar').classList.remove('hidden');
+  else if(m.t === 'signed'){ if(state === 'records' && world) askWorld(); }
+  else if(m.t === 'lb'){ if(state !== 'records' || !world || m.topic !== recTopic) return; WD = { rows:m.rows || {}, status:m.status, me:m.me || null, code:m.code, sendError:m.sendError }; renderWorld(); }
+  else if(m.t === 'msg') supMsg(m.text);
+  else if(m.t === 'thanks'){ supMsg('Teşekkürler! Desteğin bize ulaştı.'); if(state === 'support') SFX.record(); }
+};
+if(isNative()) native({ t:'hello' });
+
+$('recBtn').onclick = () => { recTopic = topic; if(world) setScope(true); else renderRecords(); state = 'records'; show('records'); };
 $('recBack').onclick = () => { state = 'menu'; show('menu'); };
 
 /* ---------- tutorial ---------- */
@@ -702,7 +814,7 @@ window.hmaBack = function(){
   if(state === 'dying') return 'handled';
   if(state === 'pause'){ resume(); return 'handled'; }
   if(state === 'share'){ state = 'over'; show('over'); return 'handled'; }
-  if(state === 'records' || state === 'tut' || state === 'over'){ if(state === 'tut') closeTut(); else { state = 'menu'; show('menu'); } return 'handled'; }
+  if(state === 'records' || state === 'support' || state === 'tut' || state === 'over'){ if(state === 'tut') closeTut(); else { state = 'menu'; show('menu'); } return 'handled'; }
   if(state === 'menu' && isNative()){ native({ t:'exit' }); return 'exit'; }
   return 'none';
 };
@@ -722,7 +834,7 @@ function gameOver(){
   lastEntry = null; $('rankBox').classList.add('hidden');
   if(G.score > 0){
     const entry = { id:Date.now(), s:G.score, n:getName() || 'Oyuncu', lv:G.level, sp:SPEED_NAME[speedMul] || 'Normal', d:new Date().toLocaleDateString('tr-TR') };
-    const rank = addScore(topic, entry);
+    const rank = addScore(topic, entry); if(NAT.lb) native({ t:'score', topic, s:G.score });
     if(rank >= 0){ lastEntry = entry; lastEntry.topic = topic; $('rankInfo').textContent = `🏆 ${TOPICS[topic].name} rekor listesinde ${rank+1}. sıradasın!`; $('overName').value = getName(); $('rankBox').classList.remove('hidden'); }
   }
   LAST = { bgKey:bgForLevel(1), score:G.score, best, level:G.level, correct:G.correct, acc:Math.round(100*acc), combo:G.maxCombo, stars:st, rec,
@@ -1207,7 +1319,7 @@ function draw(){
   ctx.save();
   if(G && G.shake){ ctx.translate((Math.random()-.5)*G.shake, (Math.random()-.5)*G.shake); }
   drawBg();
-  if(!G || !G.meteors){ drawShip(W/2, SHIP_Y); ctx.restore(); drawConfetti(); return; }
+  if(!G || !G.meteors){ ctx.restore(); drawConfetti(); return; }
 
   // shield line
   const pulse = .45 + .15*Math.sin(performance.now()/300);
@@ -1310,7 +1422,7 @@ function frame(now){
   requestAnimationFrame(frame);
 }
 resize(); requestAnimationFrame(frame);
-loadArt().then(() => { let seen = false; try { seen = localStorage.getItem('hma_tut') === '1'; } catch(e){} if(!seen && state === 'menu') openTut(); });
+loadArt().then(() => { rockArt(); let seen = false; try { seen = localStorage.getItem('hma_tut') === '1'; } catch(e){} if(!seen && state === 'menu') openTut(); });
 if(document.fonts) document.fonts.ready.then(resize);
 
 })();
