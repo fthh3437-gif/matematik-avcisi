@@ -102,22 +102,18 @@ class NativeServices {
         }
         return;
       }
-      final client = HttpClient()
-        ..connectionTimeout = const Duration(seconds: 8);
-      try {
-        final request = await client.getUrl(Uri.https('itunes.apple.com',
-            '/lookup', {'bundleId': AppConfig.packageName, 'country': 'tr'}));
-        final body = await (await request.close()).transform(utf8.decoder).join();
-        final results = (jsonDecode(body) as Map)['results'] as List;
-        if (results.isEmpty) return;
-        final app = results.first as Map;
-        _iosStoreUrl = app['trackViewUrl'] as String?;
-        final current = (await PackageInfo.fromPlatform()).version;
-        if (isNewerVersion(app['version'] as String, current)) {
-          send({'t': 'update'});
-        }
-      } finally {
-        client.close();
+      // Bağlantıyı Apple'ın URLSession'ı kurar (AppDelegate.swift): şifreleme
+      // beyanı (ITSAppUsesNonExemptEncryption) buna dayanıyor, HttpClient kullanma.
+      final url = Uri.https('itunes.apple.com', '/lookup',
+          {'bundleId': AppConfig.packageName, 'country': 'tr'});
+      final body = await _games.invokeMethod<String>('fetch', {'url': '$url'});
+      final results = (jsonDecode(body!) as Map)['results'] as List;
+      if (results.isEmpty) return;
+      final app = results.first as Map;
+      _iosStoreUrl = app['trackViewUrl'] as String?;
+      final current = (await PackageInfo.fromPlatform()).version;
+      if (isNewerVersion(app['version'] as String, current)) {
+        send({'t': 'update'});
       }
     } catch (_) {
       // İnternet yok ya da uygulama mağazadan kurulmamış: uyarı gösterme.

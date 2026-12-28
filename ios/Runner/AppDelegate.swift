@@ -65,9 +65,22 @@ final class GamesChannel {
           self.reply(result, error) { mine.map(self.row) }
         }
       }
+    case "fetch":
+      fetch(args["url"] as? String ?? "", result)
     default:
       result(FlutterMethodNotImplemented)
     }
+  }
+
+  // MARK: - Güncelleme kontrolü
+
+  private func fetch(_ address: String, _ result: @escaping FlutterResult) {
+    guard let url = URL(string: address) else { return fail(result, nil) }
+    let request = URLRequest(
+      url: url, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 8)
+    URLSession.shared.dataTask(with: request) { data, _, error in
+      self.reply(result, error) { data.flatMap { String(data: $0, encoding: .utf8) } }
+    }.resume()
   }
 
   // MARK: - Giriş
@@ -159,7 +172,7 @@ final class GamesChannel {
   }
 
   private func fail(_ result: @escaping FlutterResult, _ error: Error?) {
-    let code = (error as NSError?).map { "GC\($0.code)" } ?? "tablo yok"
+    let code = (error as NSError?).map { "GC\($0.code)" } ?? "yanıt yok"
     DispatchQueue.main.async {
       result(FlutterError(code: code, message: error?.localizedDescription, details: nil))
     }
