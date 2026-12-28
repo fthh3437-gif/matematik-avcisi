@@ -50,6 +50,10 @@ class _GamePageState extends State<GamePage> with WidgetsBindingObserver {
   late final _services = NativeServices(_send);
   bool _loaded = false;
 
+  /// iOS'ta uygulama arka plandayken gelen mesajlar; dönünce gönderilir.
+  final _held = <Map<String, dynamic>>[];
+  bool _background = false;
+
   @override
   void initState() {
     super.initState();
@@ -78,11 +82,20 @@ class _GamePageState extends State<GamePage> with WidgetsBindingObserver {
     super.dispose();
   }
 
-  // Uygulama arka plana alınınca oyunu duraklat.
+  // Uygulama arka plana alınınca oyunu duraklat. Yalnızca `inactive` anında:
+  // iOS'ta uygulama kapatılırken bekleyen bir runJavaScript cevabı
+  // webview_flutter_wkwebview'i çökertiyor (motor cevaptan önce kapanıyor).
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
-    if (state == AppLifecycleState.paused || state == AppLifecycleState.inactive) {
+    if (state == AppLifecycleState.inactive && !_background) {
       _web.runJavaScript('window.hmaPause && window.hmaPause()');
+    }
+    _background = state != AppLifecycleState.resumed &&
+        state != AppLifecycleState.inactive;
+    if (state == AppLifecycleState.resumed) {
+      final held = [..._held];
+      _held.clear();
+      held.forEach(_send);
     }
   }
 
@@ -112,6 +125,10 @@ class _GamePageState extends State<GamePage> with WidgetsBindingObserver {
   // Flutter'dan oyuna mesaj.
   void _send(Map<String, dynamic> message) {
     if (!mounted) return;
+    if (Platform.isIOS && _background) {
+      _held.add(message);
+      return;
+    }
     _web.runJavaScript(
         'window.hmaNative && window.hmaNative(${jsonEncode(message)})');
   }
